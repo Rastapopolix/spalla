@@ -115,7 +115,8 @@ main>header{border-bottom:2px solid var(--line);margin:0 -16px;padding:9px 16px;
 #stage{display:grid;gap:12px 28px;align-items:center;padding:14px 16px;margin:0 -16px;color:var(--ink)}
 .lead #stage{background:var(--ink);color:#000}
 #num{pointer-events:none;overflow:hidden;display:flex;align-items:flex-end;gap:14px}
-#big{font-size:min(32vh,46vw);line-height:.86;letter-spacing:-.06em}
+/* the digits fill their line to the very top: a line under 1 cuts them. The eighth under the baseline is empty */
+#big{font-size:min(32vh,46vw);line-height:1;margin-bottom:-.07em;letter-spacing:-.06em}
 #unit{font-size:clamp(16px,2.4vw,32px);line-height:1.1;white-space:pre-line;text-transform:uppercase}
 #next{display:grid;gap:12px}
 #lab{font-size:24px;text-transform:uppercase}
