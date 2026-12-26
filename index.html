@@ -130,6 +130,12 @@ main>header{border-bottom:2px solid var(--line);margin:0 -16px;padding:9px 16px;
 #note{font-size:16px;line-height:1.4}
 #nowbar{padding:9px 12px;border:2px solid var(--line)}
 #nowbar.fresh{border-color:var(--ink);color:var(--ink)}
+/* The tempo and the beat, to read from across the table: one block lit at a time, the 1 in white */
+#pulse{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;color:var(--ink)}
+#tempo{font-size:min(clamp(30px,6.5vh,56px),9vw);line-height:1;white-space:nowrap}#tempo small{font-size:.5em;margin-left:.35em;color:var(--mid)}
+#beats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;height:clamp(30px,6.5vh,56px)}
+#beats i{border:2px solid var(--fill)}#beats i:first-child{border-color:#8a8a8a}
+#beats i.on{background:var(--ink);border-color:var(--ink)}#beats i.on:first-child{background:var(--hot);border-color:var(--hot)}
 /* Bars in fours: a wider gap shows which quarter of the phrase you are in */
 #grid{display:grid;gap:5px 0;grid-template-columns:repeat(var(--c),minmax(0,1fr))}
 .bar{border:2px solid #8d762c;display:grid;grid-template-columns:repeat(4,1fr);height:clamp(26px,5.5vh,54px);margin-right:5px}
@@ -155,7 +161,7 @@ textarea{width:100%;height:120px;font:14px/1.4 ui-monospace,monospace;margin-bot
 <header><button id="toplan">Edit plan</button><span id="where"></span><span id="clock"></span><span id="src" role="status"></span></header>
 <section id="stage"><div id="num"><span id="big"></span><span id="unit"></span></div>
 <div id="next"><span id="lab"></span><div id="acts" aria-live="polite"></div><span id="note"></span></div></section>
-<div id="lower"><div id="grid"></div><div id="nowbar"></div>
+<div id="lower"><div id="pulse"><span id="tempo"></span><div id="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div><div id="grid"></div><div id="nowbar"></div>
 <div class="row"><button id="run" class="go">Start</button><button id="one">The 1 is now</button><button id="stay">Stay 8 more bars</button><button id="soon">Change sooner</button><button id="skip">Next section now</button><button id="redo">Restart section</button></div>
 <p id="say" role="status"></p>
 <div id="parts"></div><div class="tl" id="tl2"></div>
@@ -167,6 +173,7 @@ textarea{width:100%;height:120px;font:14px/1.4 ui-monospace,monospace;margin-bot
 <ul><li>With MIDI clock, press play on your hardware and the guide starts at bar 1. Without it, set the tempo or tap it in, then press Start on a downbeat.</li>
 <li>"The 1 is now" lines the count up with the downbeat you just heard. It also corrects the tempo once four bars have passed since the last press.</li>
 <li>"Stay 8 more bars" delays the next change. "Change sooner" brings it forward to the next 4-bar line.</li>
+<li>The four blocks are the beat, and the white one is the 1. If they are off from what you hear, press "The 1 is now" on a downbeat.</li>
 <li>Tap a track to add it to, or take it out of, the next change.</li>
 <li>Changes made while performing last until you press Start again. Your saved plan stays as it was.</li>
 <li>Keys: Space start or stop, D the 1, T tap, S stay, C change sooner, N next section now, left and right arrows shift one bar, 1 to 9 tracks.</li></ul>
@@ -495,7 +502,7 @@ $('docopy').onclick=()=>navigator.clipboard.writeText($('code').value).then(()=>
 $('load').onclick=()=>{try{const p=clean(JSON.parse($('code').value));mark();D.pieces.push(p);D.cur=D.pieces.length-1;plan();$('smsg').textContent='Loaded “'+p.name+'”.'}catch{$('smsg').textContent='That text is not a complete plan. Copy it again from the other device.'}};
 // ---------- Performance. A live copy of the plan, so changes on the fly never touch the saved one
 const R={secs:[],tracks:[],run:false,base:0,at:0,off:0,bpm:120,ov:{}};
-let view='plan',ext=false,ticks=0,last=0,times=[],source=null,choice='',access=null,sync=null,msg='',msgUntil=0,lock=null,shown='',tlk='';
+let view='plan',ext=false,ticks=0,last=0,times=[],source=null,choice='',access=null,sync=null,msg='',msgUntil=0,lock=null,shown='',tlk='',big=0;
 const pos=()=>ext?Math.max(0,ticks/24):R.run?R.base+(now()-R.at)*R.bpm/60000:R.base;
 const rel=()=>Math.max(0,pos()-R.off);
 const rebase=()=>{R.base=pos();R.at=now()};
@@ -584,6 +591,8 @@ function frame(){requestAnimationFrame(frame);
   let w=left,q=i;while(R.secs[q+1]&&R.secs[q+1].on[t]===on)w+=R.secs[++q].b;
   e.lastChild.textContent=!s?'':R.secs[q+1]?(on?'Out: ':'In: ')+pl(w,'bar'):on?'To the end':'Done'});
  document.querySelectorAll('#tl2 [data-c]').forEach(e=>e.classList.toggle('past',+e.dataset.c.split(',')[0]<i));
+ if(!ext)big=+R.bpm.toFixed(1);else if(big%1||Math.abs(R.bpm-big)>.6)big=Math.round(R.bpm); // a clock wobbles by a tenth: whole, and steady
+ $('tempo').innerHTML=`${big}<small>BPM</small>`;[...$('beats').children].forEach((e,q)=>e.className=R.run&&!over&&q===beat?'on':'');
  $('say').textContent=say;$('run').textContent=R.run?'Stop':'Start';$('bpm').disabled=ext;if(document.activeElement!==$('bpm'))$('bpm').value=R.bpm.toFixed(1)}
 const toggle=()=>R.run?stop():begin();
 $('parts').onclick=e=>{const b=e.target.closest('.part');if(b)part(+b.dataset.p)};
