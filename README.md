@@ -25,6 +25,7 @@ The plan can be black or, with **Day**, dark inks on paper. The performance scre
 ## Perform
 
 - A huge countdown to the next move, and what the move is. The top of the screen turns yellow just before it.
+- The tempo, and four blocks that step with the beat, the 1 in white: a glance tells you if Spalla is in time with the room.
 - Stay 8 more bars, change sooner, jump ahead, or tap a track to add it to the next change. The saved plan is untouched.
 
 | Key | |
