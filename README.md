@@ -5,6 +5,8 @@
 *Spalla* is Italian for shoulder, and on stage it is the partner who sets up the lead. This one is for live sets: it tells you when
 to bring in the kick, when to drop the bass and when everything comes back, so you can stop counting bars.
 
+Part of **[the Tessera family](https://rastapopolix.github.io/)**, free instruments for the M-VAVE FM-1. Not sure which one? [Pick by what you want to do](https://rastapopolix.github.io/#pick).
+
 **[Open Spalla](https://rastapopolix.github.io/spalla/)**
 
 ![The performance screen, two bars before a drop](docs/drop.png)
