@@ -1,5 +1,5 @@
 // Newest page when online, saved copy when offline or when the venue's Wi-Fi is slow
-const CACHE = 'spalla-v2';
+const CACHE = 'spalla-v3';
 const FILES = ['./', 'manifest.webmanifest', 'favicon.svg', 'favicon.ico', 'icon-192.png', 'icon-512.png', 'docs/makers-mark.png', 'docs/makers-mark-day.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
