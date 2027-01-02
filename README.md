@@ -59,5 +59,5 @@ No build step: the app is `index.html`. Serve the folder (`python3 -m http.serve
 
 ## Licence
 
-GPL-3.0. The look, the pixel font (Tessera Mono) and the inks come from
+By Theo Dainis. Coded by Claude; designed with love and an obsessive attention to detail. GPL-3.0. The look, the pixel font (Tessera Mono) and the inks come from
 [Tessera](https://github.com/Rastapopolix/tessera), firmware for the M-VAVE FM-1.
